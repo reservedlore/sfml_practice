@@ -17,7 +17,6 @@ void draw_circle(RenderWindow& window, float x, float y, float r,Color color_l)
     window.draw(ball);
 };
 
-
 void mouse_spawn(RenderWindow& window,float x1, float y1, float x2, float y2,float thickness,float ball_r, sf::Color color_l,Color color_b = Color::Yellow)
 {
     // палка
@@ -102,6 +101,19 @@ int main()
     window.setFramerateLimit(60);
     window.setMouseCursorVisible(false);
 
+    sf::Font font;
+    if (!font.openFromFile("/home/py_front/projects/sfml_practice/Arial.TTF"))
+    {
+        std::cerr << "Ошибка: не удалось загрузить шрифт!\n";
+        return -1; // или window.close()
+    }
+
+    sf::Text scoreText(font);
+    scoreText.setCharacterSize(24);
+    scoreText.setFillColor(sf::Color::White);
+    scoreText.setPosition({10.f, 10.f});
+    int score = 0;
+
     while(window.isOpen())
     {
         while(const optional event = window.pollEvent())
@@ -118,7 +130,6 @@ int main()
        Vector2i mousePos = Mouse::getPosition(window);
        float wandX = mousePos.x; float wandY = mousePos.y;
 
-
         for (int i = 0; i < n; ++i)
             obj[i].draw(window);
 
@@ -128,10 +139,15 @@ int main()
                 float dx = wandX - obj[i].get_x();
                 float dy = wandY - obj[i].get_y();
                 float dist = sqrt(dx*dx + dy*dy);
-                if (dist < 15)
+                if (obj[i].is_on() && dist < 10)
+                {       
                     obj[i].turn_off();
+                    score++;
+                    scoreText.setString("Score: " + std::to_string(score));
+                }
 
             }
+            window.draw(scoreText);
         mouse_spawn(window,mousePos.x,mousePos.y,mousePos.x + 40,mousePos.y + 40,5,5,Brown,Color::Green);
 
 
