@@ -102,7 +102,7 @@ int main()
     window.setMouseCursorVisible(false);
 
     sf::Font font;
-    if (!font.openFromFile("/home/py_front/projects/sfml_practice/Arial.TTF"))
+    if (!font.openFromFile("/home/four_iq/.fonts/Roboto-Medium.ttf"))
     {
         std::cerr << "Ошибка: не удалось загрузить шрифт!\n";
         return -1; // или window.close()
@@ -122,8 +122,27 @@ int main()
             {
                 window.close();
             }
+
+                if(event->is<Event::MouseButtonPressed>())
+                {
+                    auto* mouseEvent = event ->getIf<Event::MouseButtonPressed>();
+                    if (mouseEvent ->button == Mouse::Button::Left)
+                    {
+                         for (int i = 0; i < n; ++i) 
+                        {
+                             float dx = mouseEvent->position.x - obj[i].get_x();
+                             float dy = mouseEvent->position.y - obj[i].get_y();
+                             float dist = sqrt(dx*dx + dy*dy);
+            
+                            if (dist < radius * 2.f) 
+                            {
+                                 obj[i].turn_on();
+                            }
+                        }
+                }
+
         }
-        
+     }   
         
         window.clear(Color(30,30,30));
 
@@ -139,12 +158,12 @@ int main()
                 float dx = wandX - obj[i].get_x();
                 float dy = wandY - obj[i].get_y();
                 float dist = sqrt(dx*dx + dy*dy);
-                if (obj[i].is_on() && dist < 10)
+         /*       if (obj[i].is_on() && dist < 20)
                 {       
                     obj[i].turn_off();
                     score++;
                     scoreText.setString("Score: " + std::to_string(score));
-                }
+                } */
 
             }
             window.draw(scoreText);
