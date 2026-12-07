@@ -102,7 +102,7 @@ int main()
     window.setMouseCursorVisible(false);
 
     sf::Font font;
-    if (!font.openFromFile("/home/four_iq/.fonts/Roboto-Medium.ttf"))
+    if (!font.openFromFile("/home/four_iq/.fonts/Roboto-Medium.ttf"));
     {
         std::cerr << "Ошибка: не удалось загрузить шрифт!\n";
         return -1; // или window.close()
