@@ -134,9 +134,11 @@ int main()
                              float dy = mouseEvent->position.y - obj[i].get_y();
                              float dist = sqrt(dx*dx + dy*dy);
             
-                            if (dist < radius * 2.f) 
+                            if (dist < radius * 2.5f && obj[i].is_on()) 
                             {
-                                 obj[i].turn_on();
+                                 obj[i].turn_off();
+                                 score++;
+                                 scoreText.setString("Score: " + std::to_string(score));
                             }
                         }
                 }
