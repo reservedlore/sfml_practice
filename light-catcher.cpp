@@ -102,7 +102,7 @@ int main()
     window.setMouseCursorVisible(false);
 
     sf::Font font;
-    if (!font.openFromFile("/home/four_iq/.fonts/Roboto-Medium.ttf"));
+    if (!font.openFromFile("Roboto-Medium.ttf"))
     {
         std::cerr << "Ошибка: не удалось загрузить шрифт!\n";
         return -1; // или window.close()
@@ -136,6 +136,7 @@ int main()
             
                             if (dist < radius * 2.5f && obj[i].is_on()) 
                             {
+                                 cout << "x: " <<  dx << " y: " << dy << "\n";
                                  obj[i].turn_off();
                                  score++;
                                  scoreText.setString("Score: " + std::to_string(score));
