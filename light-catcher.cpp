@@ -158,17 +158,7 @@ int main()
         for (int i = 0; i < n; ++i)
             {
                 obj[i].move();
-                float dx = wandX - obj[i].get_x();
-                float dy = wandY - obj[i].get_y();
-                float dist = sqrt(dx*dx + dy*dy);
-         /*       if (obj[i].is_on() && dist < 20)
-                {       
-                    obj[i].turn_off();
-                    score++;
-                    scoreText.setString("Score: " + std::to_string(score));
-                } */
-
-            }
+            } 
             window.draw(scoreText);
         mouse_spawn(window,mousePos.x,mousePos.y,mousePos.x + 40,mousePos.y + 40,5,5,Brown,Color::Green);
 
